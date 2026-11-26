@@ -64,6 +64,15 @@ class TransXChangeParserTest(TestCase):
                 self.assertIsNotNone(pattern.id)
                 self.assertIsInstance(pattern.sections, list)
 
+    def test_destination_display(self):
+        displays = {
+            journey.journey_pattern.destination_display for journey in self.txc.journeys
+        }
+        self.assertEqual(
+            displays, {"Colchester Osborne", "Greenstead Library", "Scarfe Way"}
+        )
+        self.assertIsNone(self.txc.journeys[0].destination_display)
+
     def test_vehicle_journey_properties(self):
         """Test vehicle journey properties"""
         journey = self.txc.journeys[0]
@@ -164,6 +173,10 @@ class DC1Test(TestCase):
         self.assertEqual(set(timingstatuses.values()), {"PTP", "TIP", None})
         self.assertIsNone(timingstatuses["109000009230"])
         self.assertEqual(timingstatuses["109000009229"], "TIP")
+
+    def test_whitespace_destination_display(self):
+        for journey in self.txc.journeys:
+            self.assertIsNone(journey.journey_pattern.destination_display)
 
 
 class GaragesTest(TestCase):

@@ -136,6 +136,10 @@ class RouteLink:
         return wkt
 
 
+def get_destination_display(element):
+    return (element.findtext("DestinationDisplay") or "").strip() or None
+
+
 class JourneyPattern:
     """A collection of JourneyPatternSections, in order."""
 
@@ -149,6 +153,7 @@ class JourneyPattern:
 
         self.route_ref = element.findtext("RouteRef")
         self.direction = element.findtext("Direction")
+        self.destination_display = get_destination_display(element)
 
         self.operating_profile = element.find("OperatingProfile")
         if self.operating_profile is not None:
@@ -307,6 +312,8 @@ class VehicleJourney:
             self.vehicle_type = VehicleType(self.vehicle_type)
 
         self.garage_ref = element.findtext("GarageRef")
+
+        self.destination_display = get_destination_display(element)
 
         self.service_ref = element.find("ServiceRef").text.strip()
         self.line_ref = element.find("LineRef").text
@@ -756,6 +763,8 @@ class TransXChange:
                     journey.journey_pattern = referenced_journey.journey_pattern
                 if journey.operating_profile is None:
                     journey.operating_profile = referenced_journey.operating_profile
+                if journey.destination_display is None:
+                    journey.destination_display = referenced_journey.destination_display
 
         return [journey for journey in journeys.values() if journey.journey_pattern]
 
