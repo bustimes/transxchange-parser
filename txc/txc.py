@@ -594,10 +594,6 @@ class OperatingProfile:
             "BankHolidayOperation/DaysOfNonOperation"
         )
 
-        if self.operation_bank_holidays is None:
-            if element.find("RegularDayType/HolidaysOnly") is not None:
-                self.operation_bank_holidays = element.find("RegularDayType")
-
         hash = element_hash(element)
         if serviced_organisations:
             for organisation in serviced_organisations.values():
